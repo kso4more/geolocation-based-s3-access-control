@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/shpjs/dist/shp.min.js"></script>
+    <script src="https://unpkg.com/leaflet-pip/leaflet-pip.js"></script>
+    <script src='https://npmcdn.com/@turf/turf/turf.min.js'></script>
+
+    <style>
+        #map { height: 600px; width: 100%; }
+    </style>
+</head>
+<body>
+    <h1>AWS S3 Bucket Access Page</h1>
+    <div id="map"></div>
+    <form id="userForm">
+        <label for="username">Username:</label>
+        <input type="text" id="username" name="username" required><br><br>
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" required><br><br>
+        <button type="button" onclick="submitForm()">Submit</button>
+    </form>
+    <script>
+        const map = L.map('map').setView([25.0478, 121.5319], 13);
+        let geojsonLayer;
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+        }).addTo(map);
+
+        async function loadShapefile() {
+            const response = await fetch('TP.zip');
+            const blob = await response.blob();
+            const arrayBuffer = await blob.arrayBuffer();
+            shp(arrayBuffer).then(function(geojson) {
+                console.log("GeoJSON data:", geojson);
+                geojsonLayer = L.geoJSON(geojson).addTo(map);
+                const bounds = geojsonLayer.getBounds();
+                map.fitBounds(bounds);
+            }).catch(function(error) {
+                console.error("Error loading shapefile:", error);
+            });
+        }
+
+        function submitForm() {
+            const username = document.getElementById("username").value;
+            const password = document.getElementById("password").value;
+
+            
+            var level = 0;
+            if (username === "R11228011" && password === "1234") {
+                level = 1;
+            } else if (username === "B07208028" && password === "1234") {
+                level = 2;
+            } else {
+                window.location.href = "error.html";
+            }
+
+            navigator.geolocation.getCurrentPosition(function(position) {
+                const x = position.coords.latitude;
+                const y = position.coords.longitude;
+                console.log(x,y,level);
+                checkLocation(x,y,level);
+            });
+            
+        }
+
+        function checkLocation(x,y,level) {
+            
+            const point = turf.point([y, x]);
+            let isInside = false;
+
+            if (geojsonLayer && 
+            turf.booleanPointInPolygon(point, geojsonLayer.toGeoJSON().features[0])) {
+                isInside = true;
+            }
+
+            if (isInside) {
+                localStorage.setItem('level', level);
+                window.location.href = "success.html";
+            } else {
+                window.location.href = "error.html";
+            }
+        }
+
+
+
+        loadShapefile();
+    </script>
+</body>
+</html>

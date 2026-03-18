@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+</head>
+<body>
+    <h1>AWS S3 Bucket Access Page</h1>
+    <p id="message"></p>
+    <button id="button1">pic1</button>
+    <button id="button2">pic2</button>
+
+    <script>
+        const url1 = 'https://r11228011.s3.ap-southeast-2.amazonaws.com/pic1.jpeg?response-content-disposition=inline&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEDEaDmFwLXNvdXRoZWFzdC0yIkcwRQIhAOCKtzEhXZhRgmFbVMEiSn%2F%2BMPEa7urNSE31zTqQYllHAiBWboIHqweiexeq1NS4G9J9u0MX%2BaDb8Iqkx93kim%2FGfSrtAgi6%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F8BEAAaDDk3NTA1MDEzMzA4OCIM7i%2F47ydNwZU4hANAKsECZYj7TVgwwmtUOpbNjipBTNlLRZp0K2hiVcdM4p20jyEdesyTpzUlOmw%2FyRr3Bo3TQMn4U9INkv9YP7%2FZbs%2BCKPH5W%2BvvE%2FCxebW6s32asLLad33VP%2Bk%2FnsHLiItB9Fbd09UNR4NbHV2i8DhdqcPxc9e97HlhrktciRisA7QHmDUqWTRUp%2Bww2cei4YtpZtPKsC2sY96jerk3Qu3I4pLisakE7Tm9wYtRZTcC3vjnu8pxweFFExwDWeGT9SCBVPRINa4CLQEyZ0%2FD0V0zubudipjQL2DnNsthlbjc0uWOog5l4evcMCXiTtWtSct%2Bk2zEkxv9%2BP58A2NMiajScjJfLrv%2FsYTkAB4KshotoOD6pMa1HxG6ciPHfi2Gzq2Pw34pcEgAcYHZ%2BcHyB9BFQ10XGtRWwjGxh9J2ct6dpdCTHzqtMKTAgLMGOrMCotCWjXM1bjAhgKTmuUhoarYR9ye8cx3GjgSvSe7u6OyiZ0n6xB8skKBf60f%2F4x1K0GCUae8G192BvaJ59ikenCu6E4Db808PLTL1rBoRr0odw9hJJEx6fJlC1fL6gEvGLlM2gh%2BRYnwmeGO1wY4nnr07AWFzvfKsUizTkQpL5JESSzH9EaEkex6Gd887uCRaFC8aN4hYoaUaESaGH5x%2B2mTi%2FwY7DwgIWGLw8B1WdLgGomb31C71RiS9iu%2B5EYHCcnHf9Ut4snb5jIiYGd0sWLl2JC3aDjEgkesQKRFuf07pCjcMqX6TZs7seprxoIzgtPb0%2B5Q5GAK7UzOxBgoLzT4cktdxTARGLc4apB34fuWN%2FW9gt8S%2Fufa3Y33beEtr8sUBA9T%2BGmMPN4b%2BBB2S8tCY2g%3D%3D&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20240605T092354Z&X-Amz-SignedHeaders=host&X-Amz-Expires=43200&X-Amz-Credential=ASIA6GBMEJZQGPRNAZNZ%2F20240605%2Fap-southeast-2%2Fs3%2Faws4_request&X-Amz-Signature=6831a548ad01ffe435e5c0bf21f0532f3ad14caf16deac16aa56f33544b60d65';
+        const url2 = 'https://r11228011.s3.ap-southeast-2.amazonaws.com/pic2.png?response-content-disposition=inline&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEDEaDmFwLXNvdXRoZWFzdC0yIkcwRQIhAOCKtzEhXZhRgmFbVMEiSn%2F%2BMPEa7urNSE31zTqQYllHAiBWboIHqweiexeq1NS4G9J9u0MX%2BaDb8Iqkx93kim%2FGfSrtAgi6%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F8BEAAaDDk3NTA1MDEzMzA4OCIM7i%2F47ydNwZU4hANAKsECZYj7TVgwwmtUOpbNjipBTNlLRZp0K2hiVcdM4p20jyEdesyTpzUlOmw%2FyRr3Bo3TQMn4U9INkv9YP7%2FZbs%2BCKPH5W%2BvvE%2FCxebW6s32asLLad33VP%2Bk%2FnsHLiItB9Fbd09UNR4NbHV2i8DhdqcPxc9e97HlhrktciRisA7QHmDUqWTRUp%2Bww2cei4YtpZtPKsC2sY96jerk3Qu3I4pLisakE7Tm9wYtRZTcC3vjnu8pxweFFExwDWeGT9SCBVPRINa4CLQEyZ0%2FD0V0zubudipjQL2DnNsthlbjc0uWOog5l4evcMCXiTtWtSct%2Bk2zEkxv9%2BP58A2NMiajScjJfLrv%2FsYTkAB4KshotoOD6pMa1HxG6ciPHfi2Gzq2Pw34pcEgAcYHZ%2BcHyB9BFQ10XGtRWwjGxh9J2ct6dpdCTHzqtMKTAgLMGOrMCotCWjXM1bjAhgKTmuUhoarYR9ye8cx3GjgSvSe7u6OyiZ0n6xB8skKBf60f%2F4x1K0GCUae8G192BvaJ59ikenCu6E4Db808PLTL1rBoRr0odw9hJJEx6fJlC1fL6gEvGLlM2gh%2BRYnwmeGO1wY4nnr07AWFzvfKsUizTkQpL5JESSzH9EaEkex6Gd887uCRaFC8aN4hYoaUaESaGH5x%2B2mTi%2FwY7DwgIWGLw8B1WdLgGomb31C71RiS9iu%2B5EYHCcnHf9Ut4snb5jIiYGd0sWLl2JC3aDjEgkesQKRFuf07pCjcMqX6TZs7seprxoIzgtPb0%2B5Q5GAK7UzOxBgoLzT4cktdxTARGLc4apB34fuWN%2FW9gt8S%2Fufa3Y33beEtr8sUBA9T%2BGmMPN4b%2BBB2S8tCY2g%3D%3D&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20240605T092441Z&X-Amz-SignedHeaders=host&X-Amz-Expires=43200&X-Amz-Credential=ASIA6GBMEJZQGPRNAZNZ%2F20240605%2Fap-southeast-2%2Fs3%2Faws4_request&X-Amz-Signature=91aa4158fb09748cb54939645d73ea42c925f1b13307f611b03266e470265b9a';
+
+        const level = localStorage.getItem('level');
+        console.log("level:",level);
+        document.getElementById("message").innerText = "Your level is: " + level;
+
+        if (level === "1") {
+            document.getElementById("button1").onclick = function() {
+                window.location.href = url1;
+            };
+            document.getElementById("button2").onclick = function() {
+                window.location.href = url2;
+            };
+            document.getElementById("button2").style.display = "inline-block";
+        } else if (level === "2") {
+            document.getElementById("button1").onclick = function() {
+                window.location.href = url1;
+            };
+            document.getElementById("button2").style.display = "none";
+        } else {
+            document.getElementById("message").innerText = "Invalid level.";
+            document.getElementById("button1").style.display = "none";
+            document.getElementById("button2").style.display = "none";
+        }
+    </script>
+</body>
+</html>
